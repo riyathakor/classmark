@@ -9,32 +9,26 @@ export async function getClasses() {
     return getItem(STORAGE_KEYS.CLASSES, []);
 }
 
-export async function addClass(name) {
+export async function addClass(name, contributionName = '', contributionPercent = null) {
     const classes = await getClasses();
-
     const newClass = {
         id: generateId(),
         name: name.trim(),
+        contributionName,
+        contributionPercent,
         isActive: true,
         createdAt: new Date().toISOString(),
     };
-
     await setItem(STORAGE_KEYS.CLASSES, [...classes, newClass]);
-
     return newClass;
 }
 
-export async function updateClass(id, name) {
+export async function updateClass(id, name, contributionName = '', contributionPercent = null) {
     const classes = await getClasses();
-
     const updated = classes.map((c) =>
-        c.id === id
-            ? { ...c, name: name.trim() }
-            : c
+        c.id === id ? { ...c, name: name.trim(), contributionName, contributionPercent } : c
     );
-
     await setItem(STORAGE_KEYS.CLASSES, updated);
-
     return updated;
 }
 

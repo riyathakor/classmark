@@ -9,6 +9,14 @@ import Button from '../../src/components/Button';
 import { colors } from '../../src/theme/colors';
 import { cardStyle, CHIP, screenTitleStyle, screenSubtitleStyle } from '../../src/theme/ui';
 
+// "Venue · 20%", "Venue" or "20%", depending on what was filled in. Empty if neither.
+function contributionText(classItem) {
+  const parts = [];
+  if (classItem.contributionName) parts.push(classItem.contributionName);
+  if (classItem.contributionPercent != null) parts.push(`${classItem.contributionPercent}%`);
+  return parts.join(' · ');
+}
+
 export default function Classes() {
   const {
     classes,
@@ -31,11 +39,11 @@ export default function Classes() {
     setModalVisible(true);
   }
 
-  async function handleSubmit(name) {
+  async function handleSubmit(name, contributionName, contributionPercent) {
     if (editingClass) {
-      await updateClass(editingClass.id, name);
+      await updateClass(editingClass.id, name, contributionName, contributionPercent);
     } else {
-      await addClass(name);
+      await addClass(name, contributionName, contributionPercent);
     }
     setModalVisible(false);
   }
@@ -61,6 +69,8 @@ export default function Classes() {
   }
 
   function renderCard({ item }) {
+    const contribution = contributionText(item);
+
     return (
       <Pressable
         onPress={() => router.push(`/class/${item.id}`)}
@@ -81,6 +91,13 @@ export default function Classes() {
       >
         <View style={{ flex: 1, paddingRight: 10 }}>
           <Text style={{ fontSize: 20, fontWeight: '700', color: colors.text }}>{item.name}</Text>
+
+          {contribution ? (
+            <Text style={{ fontSize: 13, marginTop: 3, color: colors.muted }}>
+              Contribution: {contribution}
+            </Text>
+          ) : null}
+
           <View
             style={{
               alignSelf: 'flex-start',
@@ -119,11 +136,7 @@ export default function Classes() {
               justifyContent: 'center',
             }}
           >
-            <Ionicons
-              name="create-outline"
-              size={19}
-              color={colors.text}
-            />
+            <Ionicons name="create-outline" size={19} color={colors.text} />
           </Pressable>
 
           {/* Active / Inactive */}
@@ -159,11 +172,7 @@ export default function Classes() {
               justifyContent: 'center',
             }}
           >
-            <Ionicons
-              name="trash-outline"
-              size={19}
-              color="#DC3545"
-            />
+            <Ionicons name="trash-outline" size={19} color="#DC3545" />
           </Pressable>
         </View>
       </Pressable>

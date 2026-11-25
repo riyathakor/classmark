@@ -34,8 +34,8 @@ export function PaymentProvider({ children }) {
         return state.payments.find((p) => p.studentId === studentId && p.month === month) || null;
     }
 
-    async function markPaid(studentId, classId, month, amount) {
-        await paymentStorage.markPaid(studentId, classId, month, amount, todayKey());
+    async function markPaid(studentId, classId, month, amount, contributionPercent = 0) {
+        await paymentStorage.markPaid(studentId, classId, month, amount, todayKey(), contributionPercent);
         await refresh();
     }
 

@@ -5,21 +5,39 @@ import Button from './Button';
 
 export default function ClassFormModal({ visible, onClose, onSubmit, classItem = null }) {
     const [name, setName] = useState('');
-    const [error, setError] = useState('');
+    const [contributionName, setContributionName] = useState('');
+    const [percent, setPercent] = useState('');
+    const [errors, setErrors] = useState({});
 
     useEffect(() => {
         if (visible) {
             setName(classItem?.name || '');
-            setError('');
+            setContributionName(classItem?.contributionName || '');
+            setPercent(classItem?.contributionPercent != null ? String(classItem.contributionPercent) : '');
+            setErrors({});
         }
     }, [visible, classItem]);
 
     function handleSubmit() {
-        if (!name.trim()) {
-            setError('Class name is required');
+        const next = {};
+        if (!name.trim()) next.name = 'Class name is required';
+
+        // Contribution fields are optional; empty percentage = no deduction.
+        let contributionPercent = null;
+        if (percent.trim() !== '') {
+            const value = Number(percent);
+            if (Number.isNaN(value) || value < 0 || value > 100) {
+                next.percent = 'Enter a percentage between 0 and 100';
+            } else {
+                contributionPercent = value;
+            }
+        }
+
+        if (Object.keys(next).length > 0) {
+            setErrors(next);
             return;
         }
-        onSubmit(name.trim());
+        onSubmit(name.trim(), contributionName.trim(), contributionPercent);
     }
 
     const isEditMode = !!classItem;
@@ -40,7 +58,23 @@ export default function ClassFormModal({ visible, onClose, onSubmit, classItem =
                         value={name}
                         onChangeText={setName}
                         placeholder="e.g. Morning Batch A"
-                        error={error}
+                        error={errors.name}
+                    />
+
+                    <Input
+                        label="Contribution name (optional)"
+                        value={contributionName}
+                        onChangeText={setContributionName}
+                        placeholder="e.g. Venue, Academy"
+                    />
+
+                    <Input
+                        label="Contribution % (optional)"
+                        value={percent}
+                        onChangeText={setPercent}
+                        placeholder="e.g. 20"
+                        keyboardType="numeric"
+                        error={errors.percent}
                     />
 
                     <View className="mt-2 flex-row gap-3">

@@ -82,7 +82,7 @@ export default function ClassFees() {
     });
 
     function handleMarkPaid(student) {
-        markPaid(student.id, classId, month, getStudentFee(student));
+        markPaid(student.id, classId, month, getStudentFee(student), classItem?.contributionPercent || 0);
     }
 
     function handleUndo(student) {

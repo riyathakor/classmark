@@ -34,13 +34,13 @@ export function ClassProvider({ children }) {
     refresh();
   }, []);
 
-  async function addClass(name) {
-    await classStorage.addClass(name);
+  async function addClass(name, contributionName, contributionPercent) {
+    await classStorage.addClass(name, contributionName, contributionPercent);
     await refresh();
   }
 
-  async function updateClass(id, name) {
-    await classStorage.updateClass(id, name);
+  async function updateClass(id, name, contributionName, contributionPercent) {
+    await classStorage.updateClass(id, name, contributionName, contributionPercent);
     await refresh();
   }
 

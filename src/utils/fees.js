@@ -20,7 +20,19 @@ export function formatMonth(monthKey) {
 
 // Change the currency symbol here if needed.
 export function formatMoney(amount) {
-    return `₹${Number(amount || 0).toLocaleString('en-IN')}`;
+    return `₹${Number(amount || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+}
+
+// The part of a fee that goes to the class contribution (percent of the amount).
+export function deductionOf(amount, percent) {
+    const p = Number(percent) || 0;
+    return Math.round(Number(amount || 0) * p) / 100;
+}
+
+// What you keep after the contribution is taken off.
+export function netOf(amount, percent) {
+    const value = Number(amount || 0) - deductionOf(amount, percent);
+    return Math.round(value * 100) / 100;
 }
 
 export function shiftMonth(monthKey, delta) {

@@ -10,7 +10,9 @@ export async function getAllPayments() {
 }
 
 // One payment per student per month. month = 'YYYY-MM', paidOn = 'YYYY-MM-DD'.
-export async function markPaid(studentId, classId, month, amount, paidOn) {
+// contributionPercent is saved with the payment so later changes to the class
+// percentage never alter income that was already collected.
+export async function markPaid(studentId, classId, month, amount, paidOn, contributionPercent = 0) {
     const all = await getAllPayments();
     const existing = all.find((p) => p.studentId === studentId && p.month === month);
     if (existing) return existing;
@@ -20,7 +22,8 @@ export async function markPaid(studentId, classId, month, amount, paidOn) {
         studentId,
         classId,
         month,
-        amount, // saved at payment time, so later fee changes don't rewrite old income
+        amount,
+        contributionPercent,
         paidOn,
         createdAt: new Date().toISOString(),
     };
