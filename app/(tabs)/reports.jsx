@@ -10,8 +10,10 @@ import StatCard from '../../src/components/StatCard';
 import SectionTitle from '../../src/components/SectionTitle';
 import { colors } from '../../src/theme/colors';
 import { cardStyle, CHIP, screenTitleStyle, screenSubtitleStyle } from '../../src/theme/ui';
-import { getStudentSessionStats } from '../../src/utils/sessions';
+import { getStudentSessionStats, getMonthlySessions, monthOf } from '../../src/utils/sessions';
+import { formatMonth } from '../../src/utils/fees';
 import { todayKey, formatDisplayDate, dateKeyToDateObj, toDateKey } from '../../src/utils/date';
+
 
 function Legend({ color, label }) {
   return (
@@ -42,9 +44,8 @@ function DayBadge({ status }) {
   );
 }
 
-function StudentSessionCard({ student, stats, dayStatus }) {
+function StudentSessionCard({ student, stats, total, dayStatus }) {
   const { present, absent, used } = stats;
-  const total = student.totalSessions ?? null;
   const base = Math.max(total ?? 0, used); // what the full bar stands for
   const presentPct = base > 0 ? Math.min((present / base) * 100, 100) : 0;
   const absentPct = base > 0 ? Math.min((absent / base) * 100, 100) : 0;
@@ -133,6 +134,7 @@ export default function Reports() {
   const [dateKey, setDateKey] = useState(todayKey());
   const [showPicker, setShowPicker] = useState(false);
   const [selectedClassId, setSelectedClassId] = useState(null);
+  const month = monthOf(dateKey);
 
   const activeClasses = classes.filter((c) => c.isActive);
   const selectedClass =
@@ -298,7 +300,7 @@ export default function Reports() {
               <Legend color="rgba(107, 122, 144, 0.35)" label="Left" />
             </View>
             <Text style={{ fontSize: 12, color: colors.muted, marginBottom: 14 }}>
-              Bars cover all sessions so far. The badge shows each student on{' '}
+              Bars show sessions in {formatMonth(month)}. The badge shows each student on{' '}
               {formatDisplayDate(dateKey)}.
             </Text>
 
@@ -319,7 +321,8 @@ export default function Reports() {
                   <StudentSessionCard
                     key={student.id}
                     student={student}
-                    stats={getStudentSessionStats(student.id, records)}
+                    stats={getStudentSessionStats(student.id, records, month)}
+                    total={getMonthlySessions(student, month)}
                     dayStatus={dayStatus}
                   />
                 );

@@ -12,7 +12,7 @@ import Button from '../../src/components/Button';
 import { colors } from '../../src/theme/colors';
 import { cardStyle, CHIP } from '../../src/theme/ui';
 import { formatMoney, getStudentFee, currentMonthKey } from '../../src/utils/fees';
-import { getSessionsUsed } from '../../src/utils/sessions';
+import { getSessionsUsed, getMonthlySessions } from '../../src/utils/sessions';
 
 export default function ClassDetail() {
   const { id } = useLocalSearchParams();
@@ -39,11 +39,11 @@ export default function ClassDetail() {
     setModalVisible(true);
   }
 
-  async function handleSubmit(name, monthlyFee, totalSessions) {
+  async function handleSubmit(name, monthlyFee, sessionsPerMonth, applyMonth) {
     if (editingStudent) {
-      await updateStudent(editingStudent.id, name, monthlyFee, totalSessions);
+      await updateStudent(editingStudent.id, name, monthlyFee, sessionsPerMonth, applyMonth);
     } else {
-      await addStudent(id, name, monthlyFee, totalSessions);
+      await addStudent(id, name, monthlyFee, sessionsPerMonth);
     }
     setModalVisible(false);
   }
@@ -61,8 +61,9 @@ export default function ClassDetail() {
 
   function renderCard({ item }) {
     const paid = !!getPayment(item.id, month);
-    const used = getSessionsUsed(item.id, records);
-    const sessionsSet = item.totalSessions != null;
+    const monthSessions = getMonthlySessions(item, month);
+    const used = getSessionsUsed(item.id, records, month);
+    const sessionsSet = monthSessions != null;
 
     return (
       <View
@@ -109,8 +110,8 @@ export default function ClassDetail() {
               }}
             >
               {sessionsSet
-                ? `${used}/${item.totalSessions} sessions used`
-                : 'Total sessions not set'}
+                ? `${used}/${monthSessions} sessions this month`
+                : 'Sessions per month not set'}
             </Text>
             <View
               style={{
@@ -246,7 +247,7 @@ export default function ClassDetail() {
         onClose={() => setModalVisible(false)}
         onSubmit={handleSubmit}
         student={editingStudent}
-        sessionsUsed={editingStudent ? getSessionsUsed(editingStudent.id, records) : 0}
+        sessionsUsed={editingStudent ? getSessionsUsed(editingStudent.id, records, month) : 0}
       />
     </View>
   );

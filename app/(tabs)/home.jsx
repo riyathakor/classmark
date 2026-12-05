@@ -204,6 +204,67 @@ export default function Home() {
             />
           </View>
 
+          {/* Finance Quick Access */}
+          <Pressable
+            onPress={() => {
+              // console.log('Finance card clicked');
+              router.push('/(tabs)/finance');
+            }}
+            style={[
+              cardStyle,
+              {
+                flexDirection: 'row',
+                alignItems: 'center',
+                padding: 14,
+                marginTop: 22,
+                backgroundColor: '#F0F5E7',
+                borderColor: '#E3EBD8',
+              },
+            ]}
+          >
+            <View
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 14,
+                backgroundColor: '#FFFFFF',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+              }}
+            >
+              <Ionicons name="wallet" size={23} color="#21834F" />
+            </View>
+
+            <View style={{ flex: 1 }}>
+              <Text style={{
+                fontSize: 17,
+                fontWeight: '700',
+                color: colors.text,
+              }}>
+                Finance
+              </Text>
+
+              <Text style={{
+                fontSize: 12,
+                color: LABEL,
+                marginTop: 2,
+              }}>
+                View transactions & more
+              </Text>
+            </View>
+
+            <Ionicons name="lock-closed" size={16} color="#21834F" />
+
+            <Ionicons
+              name="chevron-forward"
+              size={20}
+              color={colors.text}
+              style={{ marginLeft: 8 }}
+            />
+          </Pressable>
+
+
           {/* Today's classes */}
           <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 36, marginBottom: 14 }}>
             <View

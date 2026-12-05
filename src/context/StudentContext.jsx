@@ -29,13 +29,13 @@ export function StudentProvider({ children }) {
     refresh();
   }, []);
 
-  async function addStudent(classId, name, monthlyFee, totalSessions) {
-    await studentStorage.addStudent(classId, name, monthlyFee, totalSessions);
+  async function addStudent(classId, name, monthlyFee, sessionsPerMonth) {
+    await studentStorage.addStudent(classId, name, monthlyFee, sessionsPerMonth);
     await refresh();
   }
 
-  async function updateStudent(id, name, monthlyFee, totalSessions) {
-    await studentStorage.updateStudent(id, name, monthlyFee, totalSessions);
+  async function updateStudent(id, name, monthlyFee, sessionsPerMonth, applyFrom) {
+    await studentStorage.updateStudent(id, name, monthlyFee, sessionsPerMonth, applyFrom);
     await refresh();
   }
   async function removeStudent(id) {

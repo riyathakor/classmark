@@ -151,15 +151,19 @@ export default function MarkAttendance() {
     }
 
     function renderStudent({ item }) {
-        const { used, total, remaining, locked } = info[item.id];
+        const { used, total, locked } = info[item.id]; // used = other dates this month
         const status = statuses[item.id];
         const recorded = existingRecord?.records.find((r) => r.studentId === item.id)?.status;
+
+        // Add this date back in when the student is marked Present or Absent.
+        const usedWithThisDate = used + (status === 'present' || status === 'absent' ? 1 : 0);
+        const leftWithThisDate = total != null ? Math.max(total - usedWithThisDate, 0) : null;
 
         let subtitle = 'No session limit set';
         if (total != null) {
             subtitle = locked
-                ? `${total}/${total} sessions used`
-                : `${used}/${total} sessions used · ${remaining} left`;
+                ? `${total}/${total} sessions used this month`
+                : `${usedWithThisDate}/${total} used this month · ${leftWithThisDate} left`;
         }
 
         return (
@@ -189,7 +193,7 @@ export default function MarkAttendance() {
                             style={{
                                 fontSize: 12,
                                 marginTop: 1,
-                                color: total != null && !locked && remaining <= 2 ? colors.danger : colors.muted,
+                                color: total != null && !locked && leftWithThisDate <= 2 ? colors.danger : colors.muted,
                             }}
                         >
                             {subtitle}

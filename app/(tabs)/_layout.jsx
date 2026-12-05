@@ -114,13 +114,24 @@ export default function TabsLayout() {
           tabBarLabel: label('Reports'),
         }}
       />
-
+      {/* 
       <Tabs.Screen
         name="finance"
         options={{
           title: 'Finance',
           tabBarIcon: icon('wallet'),
           tabBarLabel: label('Finance'),
+        }}
+      /> */}
+
+      <Tabs.Screen
+        name="finance"
+        options={{
+          title: 'Finance',
+          tabBarButton: () => null,
+          tabBarItemStyle: {
+            display: 'none',
+          },
         }}
       />
 

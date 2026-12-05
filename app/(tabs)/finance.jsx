@@ -13,6 +13,7 @@ import { colors } from '../../src/theme/colors';
 import { cardStyle, CHIP, LABEL, screenTitleStyle, screenSubtitleStyle } from '../../src/theme/ui';
 import { currentMonthKey, formatMonth, shiftMonth, formatMoney } from '../../src/utils/fees';
 import { getMonthSummary, getTotalIncome, getStudentIncomeRows } from '../../src/utils/finance';
+import FinanceAuthGate from '../../src/components/FinanceAuthGate';
 
 const MASK = '₹ XX,XXX';
 
@@ -158,7 +159,7 @@ function ArrowButton({ icon, onPress, disabled = false }) {
     );
 }
 
-export default function Finance() {
+function FinanceContent() {
     const { classes } = useClasses();
     const { students, getStudentsByClass } = useStudents();
     const { payments } = usePayments();
@@ -431,5 +432,13 @@ export default function Finance() {
                 )}
             </ScrollView>
         </SafeAreaView>
+    );
+}
+
+export default function Finance() {
+    return (
+        <FinanceAuthGate>
+            <FinanceContent />
+        </FinanceAuthGate>
     );
 }
